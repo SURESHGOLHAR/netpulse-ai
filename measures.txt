@@ -1,0 +1,10 @@
+Import telemetry.csv as Telemetry and predictions.csv as Predictions. Set timestamp to Date/Time, numeric columns to decimal numbers, fault to whole number. Create these measures individually.
+Cells = DISTINCTCOUNT(Telemetry[cell_id])
+Availability % = DIVIDE(AVERAGE(Telemetry[availability_pct]),100)
+Average Latency ms = AVERAGE(Telemetry[latency])
+Average PRB % = DIVIDE(AVERAGE(Telemetry[prb]),100)
+Fault Hours = SUM(Telemetry[fault])
+Mean Throughput Mbps = AVERAGE(Telemetry[throughput])
+High Risk Observations = CALCULATE(COUNTROWS(Predictions),Predictions[risk_score]>=0.5)
+Forecast MAE = AVERAGEX(Predictions,ABS(Predictions[next_prb]-Predictions[forecast_prb]))
+Format availability and PRB as percentages. Use separate pages for telemetry and predictions with city/technology slicers from each respective table. Use cards, time series, city bar chart and cell table. No PBIX is included.
